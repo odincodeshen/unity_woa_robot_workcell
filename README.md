@@ -1,6 +1,6 @@
 # unity_woa_robot_workcell
 
-**Unity Robot Workcell on Windows on Arm**
+**Robot Pick-and-Place Simulation with Unity on Windows on Arm**
 
 An interactive pick-and-place robot demonstration for Windows on Arm (WoA), built with Unity.
 
