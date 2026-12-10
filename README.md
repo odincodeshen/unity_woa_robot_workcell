@@ -2,15 +2,15 @@
 
 **Robot Pick-and-Place Simulation with Unity on Windows on Arm**
 
-An interactive pick-and-place robot demonstration for Windows on Arm (WoA), built with Unity.
+A sample project for validating Unity simulation on Windows on Arm (WoA), using an interactive robot pick-and-place demonstration.
 
 Open the supplied project, build a native ARM64 Windows Player, and run a transfer sequence that checks cargo placement, gravity, floor contact, and settling. You do not need to create the Unity project from scratch.
 
 This is an independent personal educational project. It is not an official Unity or Arm product. The project is being prepared as a companion example for an Arm Learning Path; no published Learning Path is linked yet.
 
-![Robot workcell showing English controls, blue cargo, and a green destination.](docs/images/demo-ready.png)
+![Continuous ARM64 robot transfer recording with blue cargo placed into the visible green destination on the left.](docs/images/robot-transfer-demo.gif)
 
-*Actual ARM64 runtime image from a documentation-instrumented build based on V4.1. The interface retains the V4 label. This image is illustrative, not evidence of a clean-source release test.*
+*Actual continuous ARM64 recording with the revised default destination X=-2.0, Z=-1.5, placed to the left of the base for visibility. A documentation-only helper automates start and frame capture. Its run passed; clean-source validation of this revised default is still pending. The interface retains the V4 label.*
 
 ## What the demo does
 
@@ -70,6 +70,19 @@ After completing a run, adjust the X/Z sliders to explore other positions. Reset
 
 Keep the entire output directory together when distributing a build. The EXE alone is insufficient. This source repository does not include a prebuilt Player.
 
+## Default layout
+
+| Object | X | Z |
+|---|---:|---:|
+| Blue cargo start | 2.0 | 0.0 |
+| Green destination | -2.0 | -1.5 |
+
+The green destination is to the left of the base in the default camera view, making release and placement visible.
+
+## Understand the algorithms
+
+See [How the control algorithms work](docs/ALGORITHMS.md) for the waypoint movement rule, two-link IK geometry, eight-state transfer sequence and verification logic. It includes a worked geometric example and optional exercises marked as unverified. These explanations describe existing code; they add no ML, motion planner or new control feature.
+
 ## Read the result report
 
 The verifier writes `verification-report.json` under `Application.persistentDataPath`. Its full path is printed in the Player log as `VERIFICATION_PASS report=...` or `VERIFICATION_FAIL report=...`.
@@ -101,15 +114,13 @@ The Player supports `-selftest` to run the default transfer and request exit 0 f
 
 | Artifact or workflow | Status |
 |---|---|
-| Previous V4 native ARM64 build | EXE PE machine AA64; runtime process Arm64 |
-| Previous V4 default verification | PASS; release, falling, floor contact and settling checks true |
-| V4.1 without yellow marker | Built successfully; clean-artifact end-to-end result not yet confirmed |
-| Documentation-instrumented V4.1 | Runtime screenshots captured; logged PASS, with capture-tool diagnostic |
-| Fresh download/clone build | Not yet independently reproduced |
-| Legacy PowerShell wrappers | Not independently tested |
+| Main commit a6cf08e1f5a712ae065d259e71dea4ef0adb7e33 | Fresh clone, ARM64 build and default self-test PASS on the reference device |
+| Revised left-side default | Approved visually; dedicated ARM64 recording build PASS |
+| Clean build after publishing the revised default | Pending |
+| Another developer's independent reproduction | Pending |
+| Failure paths and legacy PowerShell wrappers | Not independently tested |
 
-See [validation notes](docs/VALIDATION.md) and the [historical V4 report](docs/evidence/v4-arm64-reference.json). The historical report is not a result for this repository revision. Do not interpret test duration as a benchmark.
-
+See [validation notes](docs/VALIDATION.md) for separate reports and their provenance. The clean-main test used the previous destination; the GIF uses the revised left-side destination. No performance comparison was performed.
 ## Limitations
 
 - Kinematic visual links and scripted gripping, not ArticulationBody dynamics or friction-based grasping.
@@ -133,5 +144,3 @@ docs/                     # Screenshots and validation notes
 ## License
 
 Original project contributions are licensed under the [MIT License](LICENSE). The license covers only original project contributions for which the contributors can grant rights. Unity software, packages and third-party components retain their respective terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
-
-
