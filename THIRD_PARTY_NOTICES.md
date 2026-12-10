@@ -1,6 +1,6 @@
 # Third-party notices and license scope
 
-Original project contributions are intended to be MIT-licensed once the owner confirms the LICENSE file. This notice does not relicense Unity or third-party software.
+Original project contributions are licensed under the MIT License in LICENSE. This notice does not relicense Unity or third-party software.
 
 ## Unity
 
@@ -22,3 +22,4 @@ The application requests Microsoft JhengHei from the installed operating system.
 ## Documentation images
 
 Images included in docs/images are actual application captures created for this project from a temporary documentation build. Their provenance and limitations are recorded in docs/VALIDATION.md. Third-party product names and trademarks retain their owners' rights.
+

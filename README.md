@@ -132,5 +132,6 @@ docs/                     # Screenshots and validation notes
 
 ## License
 
-The proposed source license is MIT. The final `LICENSE` file is added after owner confirmation. The license covers only original project contributions for which the contributors can grant rights. Unity software, packages and third-party components retain their respective terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+Original project contributions are licensed under the [MIT License](LICENSE). The license covers only original project contributions for which the contributors can grant rights. Unity software, packages and third-party components retain their respective terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
 
