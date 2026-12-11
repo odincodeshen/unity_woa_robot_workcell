@@ -108,7 +108,7 @@ Each run overwrites the previous report. Save a copy before starting another run
 
 Placement requires horizontal distance from the destination below 0.4 and cargo height between 0.1 and 0.4 in the example's world coordinates. Contact is latched once observed; this is not a continuous-ground-contact check.
 
-The Player supports `-selftest` to run the default transfer and request exit 0 for PASS or 1 for FAIL. A 60-second verifier timeout is implemented, but it does not cover failures before initialization. Require a fresh matching PASS report as well as exit status; closing the Player early can leave no new result. Automated failure and cancellation paths still require regression testing.
+The Player supports `-selftest` to run the default transfer and request exit 0 for PASS or 1 for FAIL. A 60-second verifier timeout is implemented, but it does not cover failures before initialization. Require a fresh matching PASS report as well as exit status; closing the Player early can leave no new result. Injected CLI grasp failure, Reset cancellation and actual 60-second timeout were checked in an isolated probe build; manual UI and broader failure coverage remain pending.
 
 ## Validation status
 
@@ -118,9 +118,11 @@ The Player supports `-selftest` to run the default transfer and request exit 0 f
 | Revised left-side default, feature commit 968e5c5b6e0fb0d5a71bcfe443e56dce891f55da | Fresh clone, ARM64 build and -batchmode -selftest PASS; graphics enabled |
 | Updated main after merging the feature branch | Pending |
 | Another developer's independent reproduction | Pending |
-| Failure paths and legacy PowerShell wrappers | Not independently tested |
+| Injected grasp failure, cancellation and 60-second timeout | Expected FAIL reports and exit 1 confirmed in isolated ARM64 probe builds |
+| Manual failure UI and legacy PowerShell wrappers | Not independently tested |
 
 See [validation notes](docs/VALIDATION.md) for separate reports and their provenance. The clean-main test used the previous destination; the later clean-feature test and GIF use the revised left-side destination. No performance comparison was performed.
+
 ## Limitations
 
 - Kinematic visual links and scripted gripping, not ArticulationBody dynamics or friction-based grasping.

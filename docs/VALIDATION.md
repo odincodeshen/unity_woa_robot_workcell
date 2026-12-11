@@ -1,6 +1,6 @@
 # Validation and provenance
 
-Updated 2026-12-10. Current working source: V4.1 baseline plus the approved left-side destination revision. This is not a new numbered release; UI/log identifiers still say V4 and the embedded application version is 1.0.
+Updated 2026-12-11. Current working source: V4.1 baseline plus the approved left-side destination revision. This is not a new numbered release; UI/log identifiers still say V4 and the embedded application version is 1.0.
 
 ## Clean GitHub main experiment
 
@@ -33,7 +33,7 @@ An earlier static-image capture used a helper that produced a SendMessage argume
 
 - Validate updated main after merge; the clean-feature default test below is complete.
 - Independent developer reproduction and testing on other WoA hardware.
-- Failure, timeout, cancellation, early-close and coordinate regression tests.
+- Manual GUI failure/Reset/timeout checks, early-close handling and broader coordinate regression; injected CLI cases are documented below.
 - Validate the optional algorithm exercises before presenting their outcomes as tested.
 - Repair legacy x64 wrapper defaults before promoting them for ARM64 automation.
 - Align product, UI, report and source version identifiers.
@@ -49,3 +49,21 @@ The first interactive run returned 0 without a fresh report or completion marker
 See [clean-feature validation summary](evidence/left-default-clean-validation.json) and [runtime report](evidence/left-default-clean-report.json). The summary includes hashes of the EXE, UnityPlayer.dll and Assembly-CSharp.dll; the EXE stub alone does not identify the project code. The report timestamp records the actual UTC test time.
 
 This closes the same-device author clean-build/default-run gap for the tested feature commit. It does not establish manual UI behavior, negative-path coverage, independent reproduction or main-after-merge success.
+
+## Injected negative-path tests (2026-12-11)
+
+A fresh feature clone at 40bd607cfa9561b6401531f16914772a96a9acde was built with one additional NegativeCaseProbe component in an isolated workspace. Original Workcell.cs, SimulationVerifier.cs, shader and Editor build sources were unchanged. The probe is not included in production Assets.
+
+Each case used a separate ARM64 Player with -batchmode -selftest and graphics enabled. The expected simulation outcome is FAIL and native exit 1; testPass=true means that expected failure was correctly detected.
+
+| Injected case | Method | Observed report | Exit | Test expectation |
+|---|---|---|---:|---|
+| Grasp failure | Move cargo away from fixed pickup waypoint | Failed: cargo outside grasp range | 1 | Met |
+| Cancel | Call existing ResetDemo after two realtime seconds | Cancelled by reset | 1 | Met |
+| Timeout | Set timeScale=0 and wait for real watchdog | Timeout after 60 seconds, report duration 60.005 s | 1 | Met |
+
+See [suite results](evidence/negative-paths/suite-results.json), [grasp report](evidence/negative-paths/grasp_failure-report.json), [cancel report](evidence/negative-paths/cancel-report.json) and [timeout report](evidence/negative-paths/timeout-report.json).
+
+All reports were fresh, runtime architecture was Arm64, injected conditions were confirmed, and verifierRunning was false at exit. Grasp/cancel also returned the movement step to -1. Timeout left movement step 0 before the CLI exited. This confirms report/exit behavior but does not show that an interactive timeout stops movement; that remains a known source limitation.
+
+These are instrumented method/fault-injection tests. They do not validate mouse clicks, the legacy Verify.ps1 wrapper, independent reproduction or every failure scenario. Durations are functional timing observations, not platform performance comparisons.

@@ -1,0 +1,18 @@
+{
+    "utc": "2026-12-11T10:38:30.5050139Z",
+    "unity": "6000.6.11f1",
+    "os": "Windows 11  (10.0.28020)",
+    "cpu": "NVIDIA RTX Spark N1X",
+    "gpu": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+    "applicationVersion": "1.0",
+    "processArchitecture": "Arm64",
+    "osArchitecture": "Arm64",
+    "result": "FAIL",
+    "reason": "Timeout after 60 seconds",
+    "nativeHostArchitecture": "Windows native machine: 0xAA64, process machine: 0x0000",
+    "released": false,
+    "fell": false,
+    "groundContact": false,
+    "settled": false,
+    "duration": 60.005035400390625
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "case": "grasp_failure",
+    "testPass": true,
+    "expectedPlayerExit": 1,
+    "actualPlayerExit": 1,
+    "expectedReport": "FAIL",
+    "actualReport": "FAIL",
+    "reason": "Failed: cargo outside grasp range",
+    "duration": 4.376560688018799,
+    "stepOnExit": -1,
+    "verifierRunningOnExit": false,
+    "sourceCommit": "40bd607cfa9561b6401531f16914772a96a9acde",
+    "method": "Isolated probe component; original runtime sources unchanged; batchmode selftest with graphics"
+  },
+  {
+    "case": "cancel",
+    "testPass": true,
+    "expectedPlayerExit": 1,
+    "actualPlayerExit": 1,
+    "expectedReport": "FAIL",
+    "actualReport": "FAIL",
+    "reason": "Cancelled by reset",
+    "duration": 2.038370370864868,
+    "stepOnExit": -1,
+    "verifierRunningOnExit": false,
+    "sourceCommit": "40bd607cfa9561b6401531f16914772a96a9acde",
+    "method": "Isolated probe component; original runtime sources unchanged; batchmode selftest with graphics"
+  },
+  {
+    "case": "timeout",
+    "testPass": true,
+    "expectedPlayerExit": 1,
+    "actualPlayerExit": 1,
+    "expectedReport": "FAIL",
+    "actualReport": "FAIL",
+    "reason": "Timeout after 60 seconds",
+    "duration": 60.005035400390625,
+    "stepOnExit": 0,
+    "verifierRunningOnExit": false,
+    "sourceCommit": "40bd607cfa9561b6401531f16914772a96a9acde",
+    "method": "Isolated probe component; original runtime sources unchanged; batchmode selftest with graphics"
+  }
+]
