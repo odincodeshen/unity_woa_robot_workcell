@@ -1,0 +1,18 @@
+{
+    "utc": "2026-12-10T23:04:30.9215622Z",
+    "unity": "6000.6.11f1",
+    "os": "Windows 11  (10.0.28020)",
+    "cpu": "NVIDIA RTX Spark N1X",
+    "gpu": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+    "applicationVersion": "1.0",
+    "processArchitecture": "Arm64",
+    "osArchitecture": "Arm64",
+    "result": "PASS",
+    "reason": "Transfer, gravity, floor contact and settling verified",
+    "nativeHostArchitecture": "Windows native machine: 0xAA64, process machine: 0x0000",
+    "released": true,
+    "fell": true,
+    "groundContact": true,
+    "settled": true,
+    "duration": 17.936939239501953
+}
