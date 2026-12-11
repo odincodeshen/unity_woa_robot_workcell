@@ -1,0 +1,32 @@
+{
+  "testedSourceCommit": "968e5c5b6e0fb0d5a71bcfe443e56dce891f55da",
+  "branch": "feat/left-destination-algorithm-guide",
+  "testMode": "Player -batchmode -selftest; graphics enabled (no -nographics)",
+  "unity": "6000.6.11f1",
+  "destination": {
+    "x": -2.0,
+    "z": -1.5
+  },
+  "cargoStart": {
+    "x": 2.0,
+    "z": 0.0
+  },
+  "buildExitCode": 0,
+  "playerExitCode": 0,
+  "playerPE": "AA64",
+  "processArchitecture": "Arm64",
+  "nativeHost": "Windows native machine: 0xAA64, process machine: 0x0000",
+  "reportFresh": true,
+  "result": "PASS",
+  "released": true,
+  "fell": true,
+  "groundContact": true,
+  "settled": true,
+  "sha256": {
+    "RobotWorkcell.exe": "0D9F218B9263754B5C4B9B37EE6C08B7B805949660F0132D51816E1C54BB8063",
+    "UnityPlayer.dll": "700283E33ED71D1E4EF8CF8A053784F1F2F9BD43A8274E8217E35AA70C9B8360",
+    "RobotWorkcell_Data\\Managed\\Assembly-CSharp.dll": "58AB86D13CF98A330D2E5F5CBCEEC6F1F0D73FF45922B6590A10985835941ECF"
+  },
+  "scope": "Same-device author validation; not independent reproduction or a performance benchmark",
+  "priorAttempt": "An initial interactive -selftest exited 0 without a fresh report or PASS marker. Preserved as incomplete; cause unknown."
+}

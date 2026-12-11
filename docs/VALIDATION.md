@@ -21,7 +21,7 @@ The user approved green destination X=-2.0,Z=-1.5 with blue cargo X=2.0,Z=0.0, l
 
 A separate ARM64 recording copy used this revised default and passed the same transfer/physical checks. See [recording-run report](evidence/left-destination-recording.json). The GIF at images/robot-transfer-demo.gif contains actual continuous rendered frames from this run: 25.3 seconds, 1120x630, 10 fps.
 
-The recording copy only exposed the existing Begin method for automation and added a start/frame-capture helper. Canonical source contains no capture helper. This pass does not replace a clean GitHub-source test after committing and publishing the new default.
+The recording copy only exposed the existing Begin method for automation and added a start/frame-capture helper. Canonical source contains no capture helper. A subsequent clean-feature test of the revised default passed; its evidence is recorded below. Recording and clean-test reports remain separate.
 
 ## Earlier evidence
 
@@ -31,7 +31,7 @@ An earlier static-image capture used a helper that produced a SendMessage argume
 
 ## Remaining work
 
-- Clean-clone/build/run the feature branch before merge, then validate updated main after merge.
+- Validate updated main after merge; the clean-feature default test below is complete.
 - Independent developer reproduction and testing on other WoA hardware.
 - Failure, timeout, cancellation, early-close and coordinate regression tests.
 - Validate the optional algorithm exercises before presenting their outcomes as tested.
@@ -39,3 +39,13 @@ An earlier static-image capture used a helper that produced a SendMessage argume
 - Align product, UI, report and source version identifiers.
 
 Contact is latched rather than continuously revalidated. A verifier timeout does not necessarily stop interactive motion. This project makes no benchmark or speedup claim.
+
+## Clean feature-branch test
+
+Feature commit 968e5c5b6e0fb0d5a71bcfe443e56dce891f55da was cloned into a fresh directory and built without source edits or capture instrumentation. The ARM64 build exited 0; the new Player has PE AA64.
+
+The first interactive run returned 0 without a fresh report or completion marker. It is an incomplete attempt, not PASS; the reason is unknown. The same EXE then passed with -batchmode -selftest and graphics enabled (no -nographics). Player exit 0, runtime Arm64, fresh JSON PASS and all four physical flags true. Direct3D 12 initialized on NVIDIA RTX Spark N1X.
+
+See [clean-feature validation summary](evidence/left-default-clean-validation.json) and [runtime report](evidence/left-default-clean-report.json). The summary includes hashes of the EXE, UnityPlayer.dll and Assembly-CSharp.dll; the EXE stub alone does not identify the project code. The report timestamp records the actual UTC test time.
+
+This closes the same-device author clean-build/default-run gap for the tested feature commit. It does not establish manual UI behavior, negative-path coverage, independent reproduction or main-after-merge success.

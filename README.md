@@ -10,7 +10,7 @@ This is an independent personal educational project. It is not an official Unity
 
 ![Continuous ARM64 robot transfer recording with blue cargo placed into the visible green destination on the left.](docs/images/robot-transfer-demo.gif)
 
-*Actual continuous ARM64 recording with the revised default destination X=-2.0, Z=-1.5, placed to the left of the base for visibility. A documentation-only helper automates start and frame capture. Its run passed; clean-source validation of this revised default is still pending. The interface retains the V4 label.*
+*Actual continuous ARM64 recording with the revised default destination X=-2.0, Z=-1.5, placed to the left of the base for visibility. A documentation-only helper automates start and frame capture. Its run passed; the same destination also passed a separate clean-feature ARM64 build and noninteractive self-test. The interface retains the V4 label.*
 
 ## What the demo does
 
@@ -115,12 +115,12 @@ The Player supports `-selftest` to run the default transfer and request exit 0 f
 | Artifact or workflow | Status |
 |---|---|
 | Main commit a6cf08e1f5a712ae065d259e71dea4ef0adb7e33 | Fresh clone, ARM64 build and default self-test PASS on the reference device |
-| Revised left-side default | Approved visually; dedicated ARM64 recording build PASS |
-| Clean build after publishing the revised default | Pending |
+| Revised left-side default, feature commit 968e5c5b6e0fb0d5a71bcfe443e56dce891f55da | Fresh clone, ARM64 build and -batchmode -selftest PASS; graphics enabled |
+| Updated main after merging the feature branch | Pending |
 | Another developer's independent reproduction | Pending |
 | Failure paths and legacy PowerShell wrappers | Not independently tested |
 
-See [validation notes](docs/VALIDATION.md) for separate reports and their provenance. The clean-main test used the previous destination; the GIF uses the revised left-side destination. No performance comparison was performed.
+See [validation notes](docs/VALIDATION.md) for separate reports and their provenance. The clean-main test used the previous destination; the later clean-feature test and GIF use the revised left-side destination. No performance comparison was performed.
 ## Limitations
 
 - Kinematic visual links and scripted gripping, not ArticulationBody dynamics or friction-based grasping.

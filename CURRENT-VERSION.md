@@ -18,7 +18,8 @@ The accepted GIF is 25.3 seconds, 1120x630, 10 fps, showing the complete transfe
 
 - Main commit a6cf08e1f5a712ae065d259e71dea4ef0adb7e33 passed a fresh-clone ARM64 build and uninstrumented default self-test on the reference device, using the earlier destination.
 - The approved left-side default passed in a dedicated ARM64 recording build.
-- A clean-source test after publishing the new default and independent developer reproduction remain pending.
+- Feature commit 968e5c5b6e0fb0d5a71bcfe443e56dce891f55da passed fresh-clone ARM64 build and uninstrumented -batchmode -selftest with graphics enabled. An initial interactive attempt was incomplete and is not counted as PASS.
+- Independent developer reproduction and validation of main after merge remain pending.
 
 ## Build and run
 
