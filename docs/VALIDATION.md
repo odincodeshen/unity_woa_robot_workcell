@@ -1,78 +1,84 @@
-# Validation and provenance
+# Verification reference
 
-Updated 2026-12-14. Current working source: V4.1 baseline plus the approved left-side destination revision. This is not a new numbered release; UI/log identifiers still say V4 and the embedded application version is 1.0.
+This document records the test contract, evidence and limitations for the supplied project. Guided explanations and exercises belong in the companion Learning Path.
 
-## Standalone LP1 publication check (2026-12-14)
+## Latest validated runtime
 
-Runtime source `b4da872a3e2a09e4230f86fb377974f937cd16cd` was checked out into a new worktree with no Library cache. Unity 6000.6.11f1 built it using `BuildWorkcell.RunArm64`; build exit was 0. No Crawler or ML policy assets are included in this standalone LP1 source.
+| Item | Recorded condition or result |
+|---|---|
+| Date | 2026-12-14 |
+| Runtime source | `b4da872a3e2a09e4230f86fb377974f937cd16cd` |
+| Unity | 6000.6.11f1, native ARM64 Editor |
+| Reference device | NVIDIA RTX Spark N1X, Windows 11 build 28020 |
+| Build | Fresh worktree without Library cache; `BuildWorkcell.RunArm64`; exit 0 |
+| Player | PE AA64, running process Arm64, Windows native machine AA64 |
+| Self-test | Fresh report PASS, all four physical flags true, completion marker present, exit 0 |
 
-The uninstrumented Player ran with `-batchmode -selftest -screen-fullscreen 0` and a separate log file. Graphics remained enabled. Editor and Player PE headers were AA64; the running Player reported Arm64 and Windows native machine AA64. Player exit was 0, the report timestamp was fresh, the log contained the completion marker, and released, fell, groundContact and settled were all true.
+The test used default blue cargo X=2.0, Z=0.0 and green destination X=-2.0, Z=-1.5. The uninstrumented Player ran with `-batchmode -selftest -screen-fullscreen 0` and a separate log file. Graphics remained enabled.
 
-See the [validation summary and binary hashes](evidence/lp1-standalone-validation.json) and [runtime report](evidence/lp1-standalone-report.json). Build outputs and raw author logs are not distributed in this source repository. Release preparation changes documentation and adds these reports; runtime scripts, shader and package manifests remain unchanged from the tested commit. The build tool regenerates the scene as documented in README.
+- [Validation summary and binary hashes](evidence/lp1-standalone-validation.json)
+- [Runtime report](evidence/lp1-standalone-report.json)
 
-This is a same-device author check. Another developer's independent reproduction, manual UI regression and Learning Path site publication remain separate, pending checks. The legacy PowerShell wrappers remain unvalidated; the documented ARM64 menu is the reader build workflow.
+Subsequent publication and documentation changes do not change the tested runtime scripts, shader or dependency manifests. The build tool regenerates the scene. Build outputs and raw author logs are not included in this source repository.
 
-## Clean GitHub main experiment
+This is a same-device author test, not another developer's independent reproduction. It establishes neither performance superiority nor compatibility with every WoA device. Learning Path site publication is a separate step.
 
-The author cloned main at `a6cf08e1f5a712ae065d259e71dea4ef0adb7e33` into a new directory with no Library cache, imported and built using Unity 6000.6.11f1, then ran the native ARM64 Player without capture instrumentation.
+## Report location and freshness
 
-- Build exit 0; EXE PE AA64; Editor PE AA64.
-- Player exit 0; runtime process Arm64; native Windows machine AA64.
-- Fresh report PASS with released, fell, groundContact and settled true.
-- [Report](evidence/clean-main-arm64.json).
+The verifier writes `verification-report.json` under `Application.persistentDataPath`. With the current application identity, its Windows location is:
 
-The tested destination was the previous default X=-1.5,Z=1.5. This is same-device author clean-clone reproduction, not another developer's independent reproduction.
+```text
+%USERPROFILE%\AppData\LocalLow\DefaultCompany\UnitySmokeTest\verification-report.json
+```
 
-The initial author collector mishandled PowerShell automatic JSON DateTime conversion and falsely rejected the fresh report. Saved timestamps and raw evidence were subsequently checked using invariant string-date parsing. The simulation itself passed. The corrected whole wrapper was not rerun.
+Each completed verification overwrites that file. Check its `utc` timestamp against the run you just started; save a copy if you need to retain it. Early exit may leave an old report or no report.
 
-## Approved left-side destination
+The Player log prints `VERIFICATION_PASS report=...` or `VERIFICATION_FAIL report=...`. In `-selftest` mode, PASS requests exit 0 and FAIL requests exit 1. The author test required a fresh report, matching completion marker and exit status together. Exit 0 alone is insufficient.
 
-The user approved green destination X=-2.0,Z=-1.5 with blue cargo X=2.0,Z=0.0, leaving placement visible to the left of the base.
+## Report fields and checks
 
-A separate ARM64 recording copy used this revised default and passed the same transfer/physical checks. See [recording-run report](evidence/left-destination-recording.json). The GIF at images/robot-transfer-demo.gif contains actual continuous rendered frames from this run: 25.3 seconds, 1120x630, 10 fps.
+| Field | Meaning |
+|---|---|
+| `utc` | UTC timestamp when this verification began |
+| `processArchitecture` | Running process architecture; `Arm64` for the native Player |
+| `nativeHostArchitecture` | Windows native-machine query; native machine `0xAA64` identifies ARM64 |
+| `osArchitecture` | Runtime OS view; insufficient by itself to identify the native host |
+| `released` | Cargo release was invoked |
+| `fell` | Cargo moved downward by more than 0.015 world units after release |
+| `groundContact` | A collision callback with Floor occurred after release |
+| `settled` | Speed stayed below 0.08 world units/second for more than 0.3 seconds after contact was recorded |
+| `result`, `reason` | Overall PASS/FAIL and diagnostic text |
 
-The recording copy only exposed the existing Begin method for automation and added a start/frame-capture helper. Canonical source contains no capture helper. A subsequent clean-feature test of the revised default passed; its evidence is recorded below. Recording and clean-test reports remain separate.
+PASS also requires horizontal distance from the destination below 0.4 world units and cargo height strictly between 0.1 and 0.4. Contact is latched once observed; it is not a continuous-contact check. The verifier has a 60-second realtime timeout, which does not cover failures before initialization and may leave interactive arm movement running after report collection ends.
 
-## Earlier evidence
+## Build notes
 
-[The V4 report](evidence/v4-arm64-reference.json) is retained as historical evidence. An early V4.1 run ended without a final result; the later clean-main test supersedes that incomplete default-run evidence for its exact commit.
+Use **Tools > Robot > Build ARM64** for the reader workflow. It selects `OSArchitecture.ARM64` and regenerates `Assets/Workcell.unity`. Save custom scenes under another name before building.
 
-An earlier static-image capture used a helper that produced a SendMessage argument diagnostic. That helper is not used by the current GIF and is not included in the source repository.
+The separate **Tools > Robot > Build** entry and `Scripts/Build.ps1` select x64. `Scripts/Verify.ps1` defaults to the legacy `Build/RobotWorkcell.exe` and checks exit status only. These wrappers are not validated ARM64 verification tools; do not treat their output as evidence of native execution.
 
-## Remaining work
+The current UI/log label is V4 and application version is 1.0. Use the source commit and evidence hashes to identify a tested build.
 
-- Independent developer reproduction and testing on other WoA hardware.
-- Manual GUI failure/Reset/timeout checks, early-close handling and broader coordinate regression; injected CLI cases are documented below.
-- Validate the optional algorithm exercises before presenting their outcomes as tested.
-- Repair legacy x64 wrapper defaults before promoting them for ARM64 automation.
-- Align product, UI, report and source version identifiers.
+## Evidence archive
 
-Contact is latched rather than continuously revalidated. A verifier timeout does not necessarily stop interactive motion. This project makes no benchmark or speedup claim.
+These files retain results from distinct runs; they are not interchangeable evidence for the current default layout.
 
-## Clean feature-branch test
+| Evidence | Provenance |
+|---|---|
+| [Clean-main report](evidence/clean-main-arm64.json) | Author clean-clone ARM64 test at `a6cf08e`, with the earlier green destination X=-1.5, Z=1.5 |
+| [Left-default summary](evidence/left-default-clean-validation.json) and [report](evidence/left-default-clean-report.json) | Author clean-clone test at `968e5c5`, with the current left-side destination |
+| [Recording report](evidence/left-destination-recording.json) | Separate ARM64 documentation build using a start/frame-capture helper; source of the GIF |
+| [Earlier V4 report](evidence/v4-arm64-reference.json) | Historical runtime evidence; not the latest source validation |
 
-Feature commit 968e5c5b6e0fb0d5a71bcfe443e56dce891f55da was cloned into a fresh directory and built without source edits or capture instrumentation. The ARM64 build exited 0; the new Player has PE AA64.
+The [demo GIF](images/robot-transfer-demo.gif) is an actual continuous recording: 25.3 seconds, 1120x630, 10 fps. The documentation capture helper is not included in the runtime source. Earlier static captures used a separate helper that emitted a SendMessage argument diagnostic; they are not the latest clean-runtime validation.
 
-The first interactive run returned 0 without a fresh report or completion marker. It is an incomplete attempt, not PASS; the reason is unknown. The same EXE then passed with -batchmode -selftest and graphics enabled (no -nographics). Player exit 0, runtime Arm64, fresh JSON PASS and all four physical flags true. Direct3D 12 initialized on NVIDIA RTX Spark N1X.
+### Injected failure tests
 
-See [clean-feature validation summary](evidence/left-default-clean-validation.json) and [runtime report](evidence/left-default-clean-report.json). The summary includes hashes of the EXE, UnityPlayer.dll and Assembly-CSharp.dll; the EXE stub alone does not identify the project code. The report timestamp records the actual UTC test time.
+Isolated ARM64 probe builds based on `40bd607` exercised grasp failure, Reset cancellation and the real 60-second timeout. Runtime control and verifier sources were unchanged; an additional probe injected the conditions. Every case produced the expected FAIL report and exit 1.
 
-This closes the same-device author clean-build/default-run gap for the tested feature commit. It does not establish manual UI behavior, negative-path coverage, independent reproduction or main-after-merge success.
+- [Suite results and injection conditions](evidence/negative-paths/suite-results.json)
+- [Grasp failure](evidence/negative-paths/grasp_failure-report.json)
+- [Reset cancellation](evidence/negative-paths/cancel-report.json)
+- [Timeout](evidence/negative-paths/timeout-report.json)
 
-## Injected negative-path tests (2026-12-11)
-
-A fresh feature clone at 40bd607cfa9561b6401531f16914772a96a9acde was built with one additional NegativeCaseProbe component in an isolated workspace. Original Workcell.cs, SimulationVerifier.cs, shader and Editor build sources were unchanged. The probe is not included in production Assets.
-
-Each case used a separate ARM64 Player with -batchmode -selftest and graphics enabled. The expected simulation outcome is FAIL and native exit 1; testPass=true means that expected failure was correctly detected.
-
-| Injected case | Method | Observed report | Exit | Test expectation |
-|---|---|---|---:|---|
-| Grasp failure | Move cargo away from fixed pickup waypoint | Failed: cargo outside grasp range | 1 | Met |
-| Cancel | Call existing ResetDemo after two realtime seconds | Cancelled by reset | 1 | Met |
-| Timeout | Set timeScale=0 and wait for real watchdog | Timeout after 60 seconds, report duration 60.005 s | 1 | Met |
-
-See [suite results](evidence/negative-paths/suite-results.json), [grasp report](evidence/negative-paths/grasp_failure-report.json), [cancel report](evidence/negative-paths/cancel-report.json) and [timeout report](evidence/negative-paths/timeout-report.json).
-
-All reports were fresh, runtime architecture was Arm64, injected conditions were confirmed, and verifierRunning was false at exit. Grasp/cancel also returned the movement step to -1. Timeout left movement step 0 before the CLI exited. This confirms report/exit behavior but does not show that an interactive timeout stops movement; that remains a known source limitation.
-
-These are instrumented method/fault-injection tests. They do not validate mouse clicks, the legacy Verify.ps1 wrapper, independent reproduction or every failure scenario. Durations are functional timing observations, not platform performance comparisons.
+These checks validate injected report/exit behavior, not mouse interaction or all failure scenarios. Manual failure UI, broader coordinate coverage and independent developer reproduction remain unverified. Full joint dynamics, friction-based gripping and collision-aware planning are outside this example.
