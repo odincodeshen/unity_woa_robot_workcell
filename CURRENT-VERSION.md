@@ -1,6 +1,8 @@
 # Current working version — approved left-side destination
 
-Recorded: 2026-12-10.
+Recorded: 2026-12-14.
+
+Standalone LP1: **Build a pick-and-place robot simulation with Unity on Windows on Arm**. Repository: `unity_woa_robot_workcell`. Crawler and ML policy work are reserved for separate projects.
 Baseline: V4.1 (yellow marker removed), followed by the approved destination revision in feat/left-destination-algorithm-guide. No new release tag or version number is assigned here.
 
 ## Approved defaults
@@ -19,7 +21,8 @@ The accepted GIF is 25.3 seconds, 1120x630, 10 fps, showing the complete transfe
 - Main commit a6cf08e1f5a712ae065d259e71dea4ef0adb7e33 passed a fresh-clone ARM64 build and uninstrumented default self-test on the reference device, using the earlier destination.
 - The approved left-side default passed in a dedicated ARM64 recording build.
 - Feature commit 968e5c5b6e0fb0d5a71bcfe443e56dce891f55da passed fresh-clone ARM64 build and uninstrumented -batchmode -selftest with graphics enabled. An initial interactive attempt was incomplete and is not counted as PASS.
-- Independent developer reproduction and validation of main after merge remain pending.
+- Runtime source b4da872 passed a new clean-worktree native ARM64 build and fresh, uninstrumented default self-test on 2026-12-14; see docs/evidence/lp1-standalone-validation.json. Release preparation changes only documentation and adds evidence.
+- Independent developer reproduction and Learning Path site publication remain pending.
 
 ## Build and run
 
@@ -33,4 +36,4 @@ The accompanying material now explains existing waypoint movement, geometric IK,
 
 Immutable V4/V4.1 ZIP snapshots retain their original contents. This file describes the working copy, not those archived ZIPs.
 
-Development branch: feat/left-destination-algorithm-guide. This branch collects the approved position change, GIF, algorithm guide and separated validation evidence; it has not been merged into main.
+The standalone LP1 source collects the approved position change, GIF, algorithm guide and separated validation evidence. It contains no Crawler or ML Reach assets. No prebuilt EXE is included in the source repository.

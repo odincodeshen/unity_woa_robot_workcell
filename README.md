@@ -1,10 +1,10 @@
-# unity_woa_robot_workcell
-
-**Robot Pick-and-Place Simulation with Unity on Windows on Arm**
+# Build a pick-and-place robot simulation with Unity on Windows on Arm
 
 A sample project for validating Unity simulation on Windows on Arm (WoA), using an interactive robot pick-and-place demonstration.
 
 Open the supplied project, build a native ARM64 Windows Player, and run a transfer sequence that checks cargo placement, gravity, floor contact, and settling. You do not need to create the Unity project from scratch.
+
+This repository is the standalone LP1 project, `unity_woa_robot_workcell`. Crawler and ML policy examples are outside its scope.
 
 This is an independent personal educational project. It is not an official Unity or Arm product. The project is being prepared as a companion example for an Arm Learning Path; no published Learning Path is linked yet.
 
@@ -116,12 +116,12 @@ The Player supports `-selftest` to run the default transfer and request exit 0 f
 |---|---|
 | Main commit a6cf08e1f5a712ae065d259e71dea4ef0adb7e33 | Fresh clone, ARM64 build and default self-test PASS on the reference device |
 | Revised left-side default, feature commit 968e5c5b6e0fb0d5a71bcfe443e56dce891f55da | Fresh clone, ARM64 build and -batchmode -selftest PASS; graphics enabled |
-| Updated main after merging the feature branch | Pending |
+| Standalone LP1 runtime, source b4da872 (2026-12-14) | Clean-worktree ARM64 build, fresh default self-test report, physical checks and native architecture PASS |
 | Another developer's independent reproduction | Pending |
 | Injected grasp failure, cancellation and 60-second timeout | Expected FAIL reports and exit 1 confirmed in isolated ARM64 probe builds |
 | Manual failure UI and legacy PowerShell wrappers | Not independently tested |
 
-See [validation notes](docs/VALIDATION.md) for separate reports and their provenance. The clean-main test used the previous destination; the later clean-feature test and GIF use the revised left-side destination. No performance comparison was performed.
+See [validation notes](docs/VALIDATION.md) for separate reports and their provenance, including the latest [standalone LP1 validation](docs/evidence/lp1-standalone-validation.json). The clean-main test used the previous destination; the later clean-feature test and GIF use the revised left-side destination. No performance comparison was performed.
 
 ## Limitations
 

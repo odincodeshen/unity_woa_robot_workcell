@@ -1,0 +1,37 @@
+{
+  "runId": "lp1-upload-20261214-112757",
+  "testedUtc": "2026-12-14T11:29:28.4587846Z",
+  "sourceCommit": "b4da872a3e2a09e4230f86fb377974f937cd16cd",
+  "kind": "Same-device author clean-worktree build and uninstrumented Player self-test",
+  "editorVersion": "6000.6.11f1",
+  "editorPeMachine": "0xAA64",
+  "playerPeMachine": "0xAA64",
+  "playerArguments": "-batchmode -selftest -screen-fullscreen 0 -logFile <run-directory>/player.log",
+  "graphicsEnabled": true,
+  "playerExitCode": 0,
+  "freshReport": true,
+  "completionMarker": true,
+  "files": [
+    {
+      "path": "RobotWorkcell.exe",
+      "sha256": "0D9F218B9263754B5C4B9B37EE6C08B7B805949660F0132D51816E1C54BB8063"
+    },
+    {
+      "path": "UnityPlayer.dll",
+      "sha256": "700283E33ED71D1E4EF8CF8A053784F1F2F9BD43A8274E8217E35AA70C9B8360"
+    },
+    {
+      "path": "RobotWorkcell_Data\\Managed\\Assembly-CSharp.dll",
+      "sha256": "D21E91E8AAC88D0F9AC6033F994B4B8D0ADA69C7DBEF40A22E81AB0B39D8F1FE"
+    }
+  ],
+  "result": "PASS",
+  "limitations": [
+    "One reference device; not a performance comparison",
+    "No independent developer reproduction or manual UI regression in this run",
+    "Build outputs are not included in the source repository"
+  ],
+  "buildExitCode": 0,
+  "cleanImportWithoutLibrary": true,
+  "buildMethod": "BuildWorkcell.RunArm64"
+}

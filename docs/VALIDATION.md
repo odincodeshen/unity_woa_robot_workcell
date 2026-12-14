@@ -1,6 +1,16 @@
 # Validation and provenance
 
-Updated 2026-12-11. Current working source: V4.1 baseline plus the approved left-side destination revision. This is not a new numbered release; UI/log identifiers still say V4 and the embedded application version is 1.0.
+Updated 2026-12-14. Current working source: V4.1 baseline plus the approved left-side destination revision. This is not a new numbered release; UI/log identifiers still say V4 and the embedded application version is 1.0.
+
+## Standalone LP1 publication check (2026-12-14)
+
+Runtime source `b4da872a3e2a09e4230f86fb377974f937cd16cd` was checked out into a new worktree with no Library cache. Unity 6000.6.11f1 built it using `BuildWorkcell.RunArm64`; build exit was 0. No Crawler or ML policy assets are included in this standalone LP1 source.
+
+The uninstrumented Player ran with `-batchmode -selftest -screen-fullscreen 0` and a separate log file. Graphics remained enabled. Editor and Player PE headers were AA64; the running Player reported Arm64 and Windows native machine AA64. Player exit was 0, the report timestamp was fresh, the log contained the completion marker, and released, fell, groundContact and settled were all true.
+
+See the [validation summary and binary hashes](evidence/lp1-standalone-validation.json) and [runtime report](evidence/lp1-standalone-report.json). Build outputs and raw author logs are not distributed in this source repository. Release preparation changes documentation and adds these reports; runtime scripts, shader and package manifests remain unchanged from the tested commit. The build tool regenerates the scene as documented in README.
+
+This is a same-device author check. Another developer's independent reproduction, manual UI regression and Learning Path site publication remain separate, pending checks. The legacy PowerShell wrappers remain unvalidated; the documented ARM64 menu is the reader build workflow.
 
 ## Clean GitHub main experiment
 
@@ -31,7 +41,6 @@ An earlier static-image capture used a helper that produced a SendMessage argume
 
 ## Remaining work
 
-- Validate updated main after merge; the clean-feature default test below is complete.
 - Independent developer reproduction and testing on other WoA hardware.
 - Manual GUI failure/Reset/timeout checks, early-close handling and broader coordinate regression; injected CLI cases are documented below.
 - Validate the optional algorithm exercises before presenting their outcomes as tested.
