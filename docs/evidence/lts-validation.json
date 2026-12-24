@@ -1,0 +1,122 @@
+{
+  "result": "PASS",
+  "unity": "6000.7.1f1",
+  "runtimeCodeCommit": "b297a8ccfcf83edb829a441e54f7e7426f2bc3fe",
+  "referenceDevice": "NVIDIA RTX Spark N1X; Windows 11 build 28020",
+  "backend": "Mono",
+  "editorPeMachine": "0xAA64",
+  "playerPeMachine": "0xAA64",
+  "canonicalDefault": {
+    "result": "PASS",
+    "fresh": true,
+    "assemblySha256": "3F471CE09021113DB6209EC30445C35CEE034864028FEE932CBD884B123E4D9A",
+    "unity": "6000.7.1f1",
+    "processArchitecture": "Arm64",
+    "nativeHost": "Windows native machine: 0xAA64, process machine: 0x0000",
+    "playerExitCode": 0,
+    "source": "Canonical revision worktree, without CancellationProbe"
+  },
+  "cancelCase": {
+    "processArchitecture": "Arm64",
+    "exitCode": 1,
+    "testResult": "PASS",
+    "released": false,
+    "case": "cancel",
+    "duration": 2.0139896869659424,
+    "fell": false,
+    "reason": "Cancelled by reset",
+    "fresh": true,
+    "nativeHost": "Windows native machine: 0xAA64, process machine: 0x0000",
+    "reportResult": "FAIL",
+    "settled": false,
+    "groundContact": false
+  },
+  "cancelMethod": "CancellationProbe invokes unchanged ResetDemo after 2 realtime seconds; not a mouse-click test",
+  "formatting": [
+    {
+      "file": "Assets/Workcell.cs",
+      "tokensIdentical": true,
+      "beforeLines": 20,
+      "afterLines": 211
+    },
+    {
+      "file": "Assets/SimulationVerifier.cs",
+      "tokensIdentical": true,
+      "beforeLines": 21,
+      "afterLines": 105
+    },
+    {
+      "file": "Assets/Editor/BuildWorkcell.cs",
+      "tokensIdentical": true,
+      "beforeLines": 3,
+      "afterLines": 37
+    }
+  ],
+  "beforeFormatting": [
+    {
+      "nativeHost": "Windows native machine: 0xAA64, process machine: 0x0000",
+      "case": "pass",
+      "settled": true,
+      "duration": 17.884729385375977,
+      "released": true,
+      "processArchitecture": "Arm64",
+      "fell": true,
+      "fresh": true,
+      "exitCode": 0,
+      "reportResult": "PASS",
+      "groundContact": true,
+      "reason": "Transfer, gravity, floor contact and settling verified",
+      "testResult": "PASS"
+    },
+    {
+      "nativeHost": "Windows native machine: 0xAA64, process machine: 0x0000",
+      "case": "cancel",
+      "settled": false,
+      "duration": 2.0260825157165527,
+      "released": false,
+      "processArchitecture": "Arm64",
+      "fell": false,
+      "fresh": true,
+      "exitCode": 1,
+      "reportResult": "FAIL",
+      "groundContact": false,
+      "reason": "Cancelled by reset",
+      "testResult": "PASS"
+    }
+  ],
+  "afterFormatting": [
+    {
+      "testResult": "PASS",
+      "released": true,
+      "exitCode": 0,
+      "settled": true,
+      "fell": true,
+      "processArchitecture": "Arm64",
+      "case": "pass",
+      "fresh": true,
+      "reportResult": "PASS",
+      "groundContact": true,
+      "nativeHost": "Windows native machine: 0xAA64, process machine: 0x0000",
+      "reason": "Transfer, gravity, floor contact and settling verified",
+      "duration": 17.8775691986084
+    },
+    {
+      "testResult": "PASS",
+      "released": false,
+      "exitCode": 1,
+      "settled": false,
+      "fell": false,
+      "processArchitecture": "Arm64",
+      "case": "cancel",
+      "fresh": true,
+      "reportResult": "FAIL",
+      "groundContact": false,
+      "nativeHost": "Windows native machine: 0xAA64, process machine: 0x0000",
+      "reason": "Cancelled by reset",
+      "duration": 2.0228023529052734
+    }
+  ],
+  "manualGuiValidated": false,
+  "independentDeveloperReproduction": false,
+  "performanceComparison": false
+}

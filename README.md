@@ -9,14 +9,14 @@ Adjust the blue cargo and green destination with the X/Z sliders. The arm uses v
 ## Requirements
 
 - A Windows on Arm device with graphics support suitable for Unity.
-- Unity **6000.6.11f1 ARM64 Editor** with Windows ARM64 Mono Player support.
+- Unity **6000.7.1f1 LTS ARM64 Editor** with Windows ARM64 Mono Player support.
 - Your own appropriate Unity license; install and license Unity separately.
 
 ## Quick start
 
 1. Download or clone this repository.
 2. In Unity Hub, select **Projects > Add > Add project from disk**, then select the folder containing `Assets`, `Packages`, and `ProjectSettings`.
-3. Open with Unity **6000.6.11f1** and wait for package restoration and compilation.
+3. Open with Unity **6000.7.1f1** and wait for package restoration and compilation.
 4. Open `Assets/Workcell.unity` and press **Play**. The workcell is created at runtime.
 5. Keep the default positions and select **Run verification**. Wait for **Success: cargo placed in green zone**.
 
@@ -42,7 +42,7 @@ See the [verification reference](docs/VALIDATION.md) for the report location, fi
 
 ## Validation and scope
 
-The native ARM64 build and default self-test passed on the reference NVIDIA RTX Spark N1X device on **2026-12-14**. Other WoA devices and independent developer reproduction remain unverified. See the [recorded result](docs/evidence/lp1-standalone-validation.json).
+The Unity 6.7.1f1 LTS ARM64 build and default self-test passed on the reference NVIDIA RTX Spark N1X device. An isolated cancellation probe also produced the expected FAIL report and exit 1. Other WoA devices and independent developer reproduction remain unverified. See the [recorded result](docs/evidence/lts-validation.json).
 
 This is a visual-arm example with scripted carrying and a physical release. It does not implement joint-motor dynamics, friction-based grasping, or ML.
 

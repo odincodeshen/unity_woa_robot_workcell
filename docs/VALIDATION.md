@@ -2,7 +2,29 @@
 
 This document records the test contract, evidence and limitations for the supplied project. Guided explanations and exercises belong in the companion Learning Path.
 
-## Latest validated runtime
+## Unity 6.7.1f1 LTS revision
+
+The candidate version is Unity **6000.7.1f1 LTS**, using its native Windows ARM64 Editor and the existing Mono Player backend. The Editor was installed alongside 6000.6.11f1; the earlier baseline was retained.
+
+Three source files were reformatted with explanatory comments. Their C# token sequences, excluding whitespace and comments, were checked against the preceding source. Default-transfer and cancellation tests passed both before and after formatting on 6000.6.11f1. No control constants or algorithms changed.
+
+The same tests then passed with 6000.7.1f1: the normal transfer produced PASS and exit 0; an isolated author-only probe called the existing ResetDemo handler after two realtime seconds, producing FAIL, Cancelled by reset and exit 1. This is handler-level fault injection, not mouse-input verification. The probe is excluded from the canonical Assets tree.
+
+The final canonical project is also built and tested separately without that probe. See [LTS validation](evidence/lts-validation.json), [canonical success report](evidence/lts-pass-report.json) and [cancellation report](evidence/lts-cancel-report.json) for exact results and provenance.
+
+### Report lifecycle
+
+Begin initializes an in-memory record and its utc start timestamp. Complete writes the same verification-report.json on success, failure, Reset cancellation or timeout, replacing any earlier file. A run closed before Complete may leave a previous report unchanged. duration is elapsed realtime, not a performance benchmark.
+
+### What is checked
+
+Before pickup the cargo is dynamic. Carrying sets it kinematic and assigns its position by script. Release restores dynamic physics, after which the verifier checks downward movement, a floor-collision callback and low-speed settling, together with destination placement.
+
+result=PASS expresses these transfer checks. Native ARM64 execution is a separate check of processArchitecture and nativeHostArchitecture. Floor contact remains latched and interactive timeout does not necessarily stop arm motion.
+
+The 6.7 import updates dependency manifests to the Editor's compatible IDE integration and built-in module versions. It does not introduce an ML dependency. Other devices, manual GUI sequences and independent developer reproduction remain separate validation gates. The legacy wrappers remain outside the recommended ARM64 workflow described below.
+
+## Earlier Unity 6.6 reference
 
 | Item | Recorded condition or result |
 |---|---|
