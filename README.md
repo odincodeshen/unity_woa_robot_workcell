@@ -18,6 +18,8 @@ Use a Windows on Arm device with graphics support suitable for Unity. Unity Edit
 
 Keep the EXE, Data folder, runtime DLLs and MonoBleedingEdge folder together. The release includes `SHA256SUMS.txt` and a copy of the launch instructions. It is a preview build from source commit `09d2183`; GitHub's **Source code** archives contain the Unity project, not the runnable Player.
 
+The preview's [licensing review has open items](docs/LICENSING_STATUS.md), including the applicable Unity Runtime distribution rights and complete component notices. Its functional PASS result is not legal clearance.
+
 ## Open the Unity project
 
 ### Development requirements
@@ -65,3 +67,5 @@ A companion Learning Path is being prepared for the guided tutorial. This is an 
 ## License
 
 Original project contributions use the [MIT License](LICENSE). Unity and dependency licenses remain separate; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+See [source and asset provenance](docs/SOURCE_PROVENANCE.md) for the AI-assisted project development history, generated assets, dependency origins and binary component scope.
