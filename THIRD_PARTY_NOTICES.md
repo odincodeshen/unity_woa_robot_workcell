@@ -9,7 +9,7 @@ Unity Editor and Unity Runtime remain subject to Unity's terms. The source check
 - https://unity.com/legal/editor-terms-of-service/software
 - https://unity.com/legal/terms-of-service
 
-The project MIT License applies to original contributions, not the entire executable package. See the [source and asset inventory](docs/SOURCE_PROVENANCE.md) and [open licensing items](docs/LICENSING_STATUS.md). Personal-license activation and noncommercial intent do not independently establish all applicable use and distribution rights.
+The project MIT License applies to original contributions, not the entire executable package. See the [source and asset inventory](docs/SOURCE_PROVENANCE.md) and [publication and licensing record](docs/LICENSING_STATUS.md). The project owner confirmed publication on 2026-12-26.
 
 ### Unity attribution
 
@@ -21,7 +21,7 @@ Copyright © 2005-2026 Unity Technologies. All rights reserved.
 
 Unity's unmodified [Windows Mono Player 6000.7.1f1 notices](docs/licenses/Player-Windows-Mono-6000.7.1f1.pdf) identify the matching release and component terms. This is a vendor report, not an MIT license grant for the engine. It covers components including Unity's Mono fork, graphics libraries and other third-party software. Preserve applicable full notices when distributing a reviewed Player package.
 
-Microsoft Visual C++ runtime DLLs in the preview came from Unity's ARM64 build support. Their provenance is recorded separately from the unresolved redistribution entitlement in the licensing review. The initial preview ZIP has not been replaced by this source-documentation change.
+Microsoft Visual C++ runtime DLLs in the preview came from Unity's ARM64 build support and retain Microsoft's terms. Their immediate source is recorded in the provenance inventory. Preview 2 includes this scope notice and the exact-version Unity Player notice report alongside the runtime files.
 
 ## Package dependencies
 

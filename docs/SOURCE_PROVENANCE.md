@@ -1,6 +1,6 @@
 # Source and asset provenance
 
-Reviewed on 2026-12-26 against main commit `5956ed5`, the public `feat/left-destination-algorithm-guide` branch, the `v0.1.0-arm64-preview.1` tag, and the downloadable Player ZIP. Local experimental branches are outside that published set.
+Reviewed on 2026-12-26 against main commit `5956ed5`, the public `feat/left-destination-algorithm-guide` branch, the `v0.1.0-arm64-preview.1` tag, and the downloadable Player ZIP. Preview 2 subsequently adds the reviewed documentation and notices to the package while retaining the same runtime binaries. Local experimental branches are outside that published set.
 
 ## Project contributions
 
@@ -41,7 +41,7 @@ The Pre-release is built from `09d2183` with Unity 6000.7.1f1 / Windows ARM64 / 
 - The nine `concrt140.dll`, `msvcp140*.dll` and `vcruntime140*.dll` files match the installed Unity Windows ARM64 build-support copies byte for byte. This establishes their immediate source, not an independent redistribution entitlement. See Microsoft's [Visual C++ redistribution guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) and the [release licensing status](LICENSING_STATUS.md).
 - The script requests Microsoft JhengHei from the operating system. No standalone font file was found in the source or release archive; the project does not grant rights to Microsoft fonts.
 
-The first preview ZIP contains the project license and an earlier scope notice, but lacks the exact-version Unity Player notice report added here. See [licensing status](LICENSING_STATUS.md) before treating the binary release as cleared for redistribution.
+The first preview ZIP contains the project license and an earlier scope notice. Preview 2 adds the exact-version Unity Player notice report, this provenance inventory and the [publication record](LICENSING_STATUS.md). The project owner confirmed publication on 2026-12-26.
 
 ## Maintaining provenance
 

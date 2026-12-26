@@ -12,13 +12,13 @@ The GIF is a reference recording from an earlier Unity 6.6 documentation build.
 
 Use a Windows on Arm device with graphics support suitable for Unity. Unity Editor is not required to run this build.
 
-1. Download [RobotWorkcell-ARM64-09d2183.zip](https://github.com/odincodeshen/unity_woa_robot_workcell/releases/download/v0.1.0-arm64-preview.1/RobotWorkcell-ARM64-09d2183.zip) from the [Pre-release](https://github.com/odincodeshen/unity_woa_robot_workcell/releases/tag/v0.1.0-arm64-preview.1).
-2. Extract the complete ZIP and open `RobotWorkcell-ARM64-09d2183/RobotWorkcell.exe`.
+1. Download [RobotWorkcell-ARM64-preview.2.zip](https://github.com/odincodeshen/unity_woa_robot_workcell/releases/download/v0.1.0-arm64-preview.2/RobotWorkcell-ARM64-preview.2.zip) from the [Pre-release](https://github.com/odincodeshen/unity_woa_robot_workcell/releases/tag/v0.1.0-arm64-preview.2).
+2. Extract the complete ZIP and open `RobotWorkcell-ARM64-preview.2/RobotWorkcell.exe`.
 3. Keep the default coordinates and select **Run verification**. Wait for **Success: cargo placed in green zone**.
 
-Keep the EXE, Data folder, runtime DLLs and MonoBleedingEdge folder together. The release includes `SHA256SUMS.txt` and a copy of the launch instructions. It is a preview build from source commit `09d2183`; GitHub's **Source code** archives contain the Unity project, not the runnable Player.
+Keep the EXE, Data folder, runtime DLLs and MonoBleedingEdge folder together. The release includes `SHA256SUMS.txt` and launch instructions. Preview 2 packages the tested binaries from source commit `09d2183` with the source provenance, project license and exact-version Unity Player notices. GitHub's **Source code** archives contain the Unity project, not the runnable Player.
 
-The preview's [licensing review has open items](docs/LICENSING_STATUS.md), including the applicable Unity Runtime distribution rights and complete component notices. Its functional PASS result is not legal clearance.
+The project owner has confirmed publication following the review. See the [publication and licensing record](docs/LICENSING_STATUS.md) for attribution and component scope.
 
 ## Open the Unity project
 
