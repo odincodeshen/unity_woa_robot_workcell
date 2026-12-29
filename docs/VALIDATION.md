@@ -2,6 +2,22 @@
 
 This document records the test contract, evidence and limitations for the supplied project. Guided explanations and exercises belong in the companion Learning Path.
 
+## Owner-confirmed GUI workflow
+
+The project owner confirmed that the Learning Path content had been validated and requested removal of draft/checkpoint wording. This confirmation is recorded on **2026-12-29**; it is the record date, not an asserted test date.
+
+The confirmation covers the reader workflow described for **Unity 6000.7.1f1 LTS**: opening `Assets/Workcell.unity`, running the default transfer in the Editor, building and running the ARM64 Player, and using **Reset** during a transfer to inspect cancellation. The source revision under discussion is `2f7c81faa8206083d75037162c432f1d2f240592`; the packaged runtime was built from `09d2183b2be685f241f99006d55740a9866361ad`.
+
+| Evidence source | What it establishes |
+|---|---|
+| Owner confirmation | Owner-reported validation of the tutorial's GUI workflow |
+| Recorded automated success test | Default transfer, report fields and process exit for that recorded run |
+| Recorded Reset probe | Cancellation through the existing handler; it does not exercise mouse input |
+
+No new GUI recording, per-step JSON reports, exact test date or independently identified GUI build was supplied with the confirmation. The Editor version above identifies the tutorial procedure being confirmed, not a separately captured version observation. Preserve that distinction when assessing evidence: owner confirmation is not an assistant-observed GUI replay or another developer's independent reproduction. The earlier probe and its raw results remain unchanged.
+
+The owner confirmation does not establish that Preview 2's separate command-line shutdown issue has been fixed. Two later self-tests generated transfer PASS reports but exited with `0xC0000005`, with Windows identifying `UnityPlayer.dll` as the faulting module. Transfer outcome and process shutdown are separate results.
+
 ## Unity 6.7.1f1 LTS revision
 
 The candidate version is Unity **6000.7.1f1 LTS**, using its native Windows ARM64 Editor and the existing Mono Player backend. The Editor was installed alongside 6000.6.11f1; the earlier baseline was retained.
@@ -22,7 +38,7 @@ Before pickup the cargo is dynamic. Carrying sets it kinematic and assigns its p
 
 result=PASS expresses these transfer checks. Native ARM64 execution is a separate check of processArchitecture and nativeHostArchitecture. Floor contact remains latched and interactive timeout does not necessarily stop arm motion.
 
-The 6.7 import updates dependency manifests to the Editor's compatible IDE integration and built-in module versions. It does not introduce an ML dependency. Other devices, manual GUI sequences and independent developer reproduction remain separate validation gates. The legacy wrappers remain outside the recommended ARM64 workflow described below.
+The 6.7 import updates dependency manifests to the Editor's compatible IDE integration and built-in module versions. It does not introduce an ML dependency. GUI validation is recorded separately in the owner-confirmation section. Compatibility with other devices and independent developer reproduction are not established by these automated tests. The legacy wrappers remain outside the recommended ARM64 workflow described below.
 
 ## Earlier Unity 6.6 reference
 
@@ -103,4 +119,4 @@ Isolated ARM64 probe builds based on `40bd607` exercised grasp failure, Reset ca
 - [Reset cancellation](evidence/negative-paths/cancel-report.json)
 - [Timeout](evidence/negative-paths/timeout-report.json)
 
-These checks validate injected report/exit behavior, not mouse interaction or all failure scenarios. Manual failure UI, broader coordinate coverage and independent developer reproduction remain unverified. Full joint dynamics, friction-based gripping and collision-aware planning are outside this example.
+These checks validate injected report/exit behavior, not mouse interaction or all failure scenarios. The separate owner confirmation covers the tutorial GUI workflow; broader coordinate coverage and independent developer reproduction are not established by these probe tests. Full joint dynamics, friction-based gripping and collision-aware planning are outside this example.
